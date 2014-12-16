@@ -12,6 +12,7 @@ The following converts it to a function:
     function colidx() { head -n1 $2|tr , \\n|cat -n|grep $1 |cut -f1; }
 
 you can use it to list see the column with a specific name `target`:
+
     cut -d, -f$(colidx target train.csv) train.csv
 
 
