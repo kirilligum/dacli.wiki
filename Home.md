@@ -7,5 +7,13 @@ get the index of the column with a specific name to be used in other commands wi
 
     head -n1 data.csv| tr , ' '| cat -n |grep target| cut -f1
 
+The following converts it to a function:
+
+    function colidx() { head -n1 $2|tr , \\n|cat -n|grep $1 |cut -f1; }
+
+you can use it to list see the column with a specific name `target`:
+    cut -d, -f$(colidx target train.csv) train.csv
+
+
 
  
