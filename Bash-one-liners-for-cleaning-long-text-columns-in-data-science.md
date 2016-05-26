@@ -23,3 +23,12 @@ to display all the unique characters on one screen with multiple columns (like `
 , where `-65` is the number of columns, and `-w130` is the width of your terminal
 
 
+once you found characters that shouldn't be there, just use grep to see the lines with those characters (note fgrep is way faster https://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html):
+
+    | fgrep '"'
+
+or you can loop through a bunch of symbols:
+
+    for i in ≥ ─ ± ² Å Ā æ č ğ ī Ü Ε ε Ζ ζ Η η Λ λ Μ Ξ ξ Ρ Σ σ Υ υ Φ φ Ψ ψ Ω ω ´ ≠ ≤ µ _ ¿ ɑ; do echo $i ; cat cedict_1_0_ts_utf-8_mdbg.txt | sed '/^#.*/d'| fgrep "$i"; done
+
+
